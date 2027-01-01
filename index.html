@@ -7,493 +7,112 @@
   <meta name="theme-color" content="#143D32" />
   <title>Chess Academy — Download Android Apps</title>
   <style>
-    :root {
-      --primary: #1F5143;
-      --primary-dark: #112F27;
-      --primary-soft: #E6F2EE;
-      --monitor: #1F4E79;
-      --monitor-soft: #E8F1FA;
-      --corr: #6A359C;
-      --corr-soft: #F3EBF9;
-      --accent: #E67E22;
-      --bg: #F4F6F5;
-      --surface: #FFFFFF;
-      --text: #16201D;
-      --muted: #53645F;
-      --border: #DCE4E1;
-      --success: #2E7D32;
-      --radius: 16px;
-      --shadow: 0 8px 24px rgba(17, 47, 39, 0.08);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --primary: #5FD1AF;
-        --primary-dark: #0A1D18;
-        --primary-soft: #14322A;
-        --monitor: #6BB4FF;
-        --monitor-soft: #13283E;
-        --corr: #C996F5;
-        --corr-soft: #261838;
-        --bg: #0D1412;
-        --surface: #151E1C;
-        --text: #EBF2EF;
-        --muted: #9CB0A9;
-        --border: #24332F;
-        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(145deg, #0D2922 0%, #1F5143 52%, #1A435C 100%);
-      color: #FFFFFF;
-      padding: 48px 20px 68px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-inner {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    .emblem {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 16px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-    }
-
-    .badge-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      margin-bottom: 14px;
-    }
-
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #69F0AE;
-      display: inline-block;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.8rem, 4.5vw, 2.7rem);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      font-size: clamp(0.95rem, 2.2vw, 1.08rem);
-      color: rgba(255, 255, 255, 0.88);
-      max-width: 660px;
-      margin: 0 auto;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1120px;
-      margin: -36px auto 48px;
-      padding: 0 16px;
-    }
-
-    /* Announcement Banner */
-    .notice-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .notice-bar strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 2px;
-    }
-
-    .notice-bar p {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    /* 3-App Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      position: relative;
-    }
-
-    .app-card.featured {
-      border-color: var(--corr);
-    }
-
-    .corner-tag {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: #6A359C;
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .app-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .app-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      flex-shrink: 0;
-    }
-
-    .app-icon.student {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .app-icon.monitor {
-      background: var(--monitor-soft);
-      color: var(--monitor);
-    }
-
-    .app-icon.corr {
-      background: var(--corr-soft);
-      color: var(--corr);
-    }
-
-    .app-role {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 4px;
-    }
-
-    .app-role.student {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .app-role.monitor {
-      background: var(--monitor-soft);
-      color: var(--monitor);
-    }
-
-    .app-role.corr {
-      background: var(--corr-soft);
-      color: var(--corr);
-    }
-
-    .app-card h2 {
-      font-size: 1.2rem;
-      line-height: 1.25;
-    }
-
-    .meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .meta-pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px 9px;
-      font-weight: 600;
-    }
-
-    .feature-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .feature-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .check {
-      color: var(--success);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 14.5px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn:hover {
-      opacity: 0.93;
-    }
-
-    .btn-student {
-      background: #1F5143;
-      color: #FFFFFF;
-    }
-
-    .btn-monitor {
-      background: #1F4E79;
-      color: #FFFFFF;
-    }
-
-    .btn-corr {
-      background: #6A359C;
-      color: #FFFFFF;
-    }
-
-    .btn-subnote {
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 8px;
-    }
-
-    /* Sections */
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
-    }
-
-    .section-card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
-
-    .step-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .step-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #1F5143;
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-
-    .step-box h4 {
-      font-size: 14.5px;
-      margin-bottom: 4px;
-    }
-
-    .step-box p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .tip-box {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      font-size: 13px;
-      color: var(--text);
-    }
-
-    /* Changelog Grid */
-    .changelog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    .changelog-group h4 {
-      font-size: 14.5px;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-
-    .changelog-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .changelog-list li {
-      padding-left: 12px;
-      border-left: 3px solid var(--primary);
-    }
-
-    .changelog-list.corr-list li {
-      border-left-color: var(--corr);
-    }
-
-    /* Quick Comparison Table */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 20px 16px 36px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    footer a {
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    .footer-links {
-      margin-top: 8px;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-  </style>
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,ul{margin:0}
+body{background:#f6f7f3;color:#192e2a;font:16px/1.55 Arial,sans-serif;--line:#dce4df;--muted:#485b58;--gold:#f5d48f}
+.hero{background:radial-gradient(ellipse at 77% 69%,#235948,transparent 50%),#082f28;color:#fff9e9;overflow:hidden}
+.hero-inner,.container{width:min(1240px,92%);margin:auto}
+.hero-inner{position:relative;padding:clamp(44px,5vw,76px) 0}
+.emblem{position:absolute;bottom:0;right:-1%;width:41%;height:100%;display:flex;align-items:end;justify-content:center}
+.emblem svg{width:100%;height:100%}
+.badge-row{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:bold;color:var(--gold)}
+.badge-dot{background:#87e8ac;box-shadow:0 0 0 4px #88e9af22;border-radius:50%;width:8px;height:8px;flex:none;margin-left:4px}
+h1,h3{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.04em}
+h1{font-size:clamp(42px,5.05vw,69px);line-height:1.1;margin:18px 0}
+#academyTagline{max-width:min(58%,680px);font-size:clamp(16px,1.3vw,18px);color:#d7e6e0;line-height:1.65}
+.notice-bar{display:flex;align-items:flex-start;gap:16px;background:#fff8e7;border:1px solid #ead9ad;border-radius:16px;padding:18px 24px;margin:26px 0;color:#664916}
+.notice-bar>span{display:grid;place-items:center;background:#f9e9bc;flex:none;border-radius:50%;width:40px;height:40px}
+.notice-bar p{font-size:15px;margin-top:3px}
+.cards-grid,.steps-grid,.changelog-grid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-card,.section-card{background:white;box-shadow:0 5px 20px #152f2608;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.app-card{position:relative;display:flex;flex-direction:column;--ink:#11604a;--tint:#e0f3e9;--pad:clamp(16px,1.6vw,22px)}
+.app-card:nth-child(2){--ink:#245798;--tint:#e3efff}
+.featured{--ink:#68419c;--tint:#f0e8fc}
+.app-card>div:first-of-type{display:contents}
+.app-header{display:flex;align-items:center;gap:13px;padding:24px var(--pad);background:linear-gradient(110deg,var(--tint) 58%,transparent),repeating-conic-gradient(#ffffff52 0 25%,transparent 0 50%) 0 0/48px 48px,var(--tint);min-height:123px;color:var(--ink)}
+.app-icon{background:var(--ink);color:white;border-radius:15px;display:grid;place-items:center;width:52px;height:52px;flex:none;font:36px/1 'DejaVu Sans','Segoe UI Symbol',serif}
+.app-role{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+h2{font-size:clamp(19px,1.55vw,22px);letter-spacing:-.035em;line-height:1.2;margin-top:4px;color:#142927}
+.corner-tag{position:absolute;right:0;top:0;background:#68419c;color:white;font:bold 11px/1.8 Arial;padding:0 11px;border-radius:0 0 0 10px}
+.meta-strip{display:flex;flex-wrap:wrap;gap:5px;padding:0 var(--pad);margin:16px 0!important}
+.meta-pill{font-size:12px;color:#415451;background:#f3f6f5;padding:4px 7px;border-radius:6px}
+.app-card>div:last-child{padding:0 var(--pad)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:white;font-size:15px;font-weight:bold;text-decoration:none;line-height:1.35;text-align:center;min-height:52px;padding:11px;border-radius:11px;transition:filter .15s}
+.btn svg{flex:none}
+.btn:hover{filter:brightness(1.16)}
+.btn:active{filter:brightness(.85)}
+a:focus-visible{outline:3px solid #e59924;outline-offset:4px}
+.btn-subnote{font-size:12px;color:#596965;text-align:center;margin-top:6px;overflow-wrap:anywhere}
+.feature-list{order:2;list-style:none;padding:18px 0 24px;border-top:1px solid var(--line);margin:0 var(--pad);display:grid;gap:14px}
+.feature-list li{display:flex;gap:10px}
+.feature-list,.step-box p,.changelog-list,td,.tip-box{font-size:15px;color:var(--muted)}
+strong{color:#1d3530}
+.notice-bar strong{color:#744505;font-size:17px}
+.check,.step-num{display:grid;place-items:center;background:var(--tint);color:var(--ink);font-weight:bold;border-radius:50%}
+.check{flex:none;width:19px;height:19px;font-size:12px;margin-top:2px}
+.section-card{margin-top:26px;padding:clamp(20px,3vw,40px)}
+h3{font-size:clamp(28px,3vw,38px);line-height:1.15}
+.section-sub{margin:8px 0 24px;color:var(--muted)}
+table{border-collapse:collapse;text-align:left}
+th,td{padding:15px;vertical-align:top}
+th{background:#e7f2ec;font-size:14px}
+td{border-bottom:1px solid var(--line)}
+td:first-child{width:20%}
+.steps-grid{grid-template-columns:repeat(4,1fr)}
+.step-box,.changelog-group{background:#f5f8f6;padding:20px;border-radius:14px}
+.step-num{background:#155641;color:white;width:32px;height:32px;margin-bottom:14px}
+h4{font-size:17px;line-height:1.35;margin-bottom:8px}
+.tip-box{background:#fffaec;padding:16px 20px;border-radius:12px;margin-top:20px}
+.changelog-grid{grid-template-columns:1fr 1fr}
+.changelog-list{padding-left:18px}
+.changelog-list li{margin-top:12px}
+.changelog-group:last-child{background:#f8f6fc}
+footer{text-align:center;background:#092f28;color:#e1ede7;padding:38px 5%;margin-top:42px}
+.footer-links{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px;color:var(--gold)}
+footer a{color:inherit;text-underline-offset:4px;padding:9px 0}
+@media(max-width:1150px){
+.app-header{flex-direction:column;align-items:start;gap:6px;min-height:160px}
+.steps-grid{grid-template-columns:1fr 1fr}
+.btn{min-height:64px}
+}
+@media(max-width:940px){
+.cards-grid{grid-template-columns:1fr}
+.app-header{flex-direction:row;align-items:center;gap:14px;min-height:105px}
+.btn{min-height:52px}
+.app-card{--pad:22px}
+h1{max-width:58%}
+.badge-row{max-width:58%}
+}
+@media(max-width:760px){
+.hero-inner{text-align:center;padding:36px 0 0}
+.badge-row,h1,#academyTagline{max-width:none}
+.badge-row{font-size:12px;justify-content:center;text-wrap:balance}
+.badge-dot{display:none}
+.emblem{position:static;width:100%;height:160px;margin-top:12px}
+h1{font-size:clamp(35px,8vw,46px);text-wrap:balance;margin:14px 0}
+.notice-bar{margin:18px 0;padding:16px;display:block}
+.notice-bar>span{float:left;margin:0 12px 4px 0}
+.notice-bar p{clear:both;margin-top:8px}
+.changelog-grid,.steps-grid{grid-template-columns:1fr;gap:12px}
+table,tbody,tr,td,td:first-child{display:block;width:100%}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+td{padding:5px 0;border:0}
+td:first-child{background:#e7f2ec;padding:10px;margin:14px 0 6px;border-radius:8px}
+td[data-label]:before{content:attr(data-label);display:block;font-size:12px;color:#21624f;font-weight:bold}
+.footer-links{flex-direction:column;gap:0}
+.footer-links span{display:none}
+.app-card{--pad:16px}
+.app-role{font-size:10px}
+.app-header{padding-block:26px 20px}
+}
+</style>
 </head>
 <body>
 
   <!-- HERO -->
   <header class="hero">
     <div class="hero-inner">
-      <div class="emblem" aria-hidden="true">♔</div>
+
       <div class="badge-row">
         <span class="badge-dot"></span>
         <span id="versionBadge">Suite Updated • Android 7.0+ • 100% Ad-Free</span>
@@ -502,6 +121,34 @@
       <p id="academyTagline">
         Official Android download portal for interactive video-synced PGN training, Coach &amp; Parent analytics, and free online Correspondence Slow Chess.
       </p>
+      <div class="emblem" aria-hidden="true"><svg viewBox="0 0 500 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs>
+<linearGradient id="brass"><stop stop-color="#b17d39"/><stop offset=".32" stop-color="#ffedbd"/><stop offset=".68" stop-color="#eac37b"/><stop offset="1" stop-color="#a16a2a"/></linearGradient>
+<linearGradient id="jade"><stop stop-color="#082922"/><stop offset=".5" stop-color="#4a8670"/><stop offset="1" stop-color="#092d26"/></linearGradient>
+<path id="star" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="#ffe2a4"/>
+<g id="pawn" fill="url(#jade)" stroke="#92b99a">
+<path d="M-16-74H16Q10-40 33-20H-33Q-10-40-16-74"/>
+<circle cy="-94" r="22"/><rect x="-22" y="-76" width="44" height="8" rx="4"/>
+<rect x="-35" y="-22" width="70" height="9" rx="4"/><rect x="-39" y="-13" width="78" height="13" rx="5"/></g>
+</defs>
+<g fill="none" stroke="#eed298" opacity=".42"><circle cx="250" cy="172" r="150"/><circle cx="250" cy="172" r="141"/></g>
+<g fill="#accba9" opacity=".24"><polygon points="64,218.0 95,218.0 55,226.8 16,226.8"/><polygon points="126,218.0 157,218.0 133,226.8 94,226.8"/><polygon points="188,218.0 219,218.0 211,226.8 172,226.8"/><polygon points="250,218.0 281,218.0 289,226.8 250,226.8"/><polygon points="312,218.0 343,218.0 367,226.8 328,226.8"/><polygon points="374,218.0 405,218.0 445,226.8 406,226.8"/><polygon points="55,226.8 94,226.8 62,239.2 15,239.2"/><polygon points="133,226.8 172,226.8 156,239.2 109,239.2"/><polygon points="211,226.8 250,226.8 250,239.2 203,239.2"/><polygon points="289,226.8 328,226.8 344,239.2 297,239.2"/><polygon points="367,226.8 406,226.8 438,239.2 391,239.2"/><polygon points="445,226.8 484,226.8 532,239.2 485,239.2"/><polygon points="-32,239.2 15,239.2 -25,255.2 -80,255.2"/><polygon points="62,239.2 109,239.2 85,255.2 30,255.2"/><polygon points="156,239.2 203,239.2 195,255.2 140,255.2"/><polygon points="250,239.2 297,239.2 305,255.2 250,255.2"/><polygon points="344,239.2 391,239.2 415,255.2 360,255.2"/><polygon points="438,239.2 485,239.2 525,255.2 470,255.2"/><polygon points="-25,255.2 30,255.2 -2,274.8 -65,274.8"/><polygon points="85,255.2 140,255.2 124,274.8 61,274.8"/><polygon points="195,255.2 250,255.2 250,274.8 187,274.8"/><polygon points="305,255.2 360,255.2 376,274.8 313,274.8"/><polygon points="415,255.2 470,255.2 502,274.8 439,274.8"/><polygon points="525,255.2 580,255.2 628,274.8 565,274.8"/><polygon points="-128,274.8 -65,274.8 -105,298.0 -176,298.0"/><polygon points="-2,274.8 61,274.8 37,298.0 -34,298.0"/><polygon points="124,274.8 187,274.8 179,298.0 108,298.0"/><polygon points="250,274.8 313,274.8 321,298.0 250,298.0"/><polygon points="376,274.8 439,274.8 463,298.0 392,298.0"/><polygon points="502,274.8 565,274.8 605,298.0 534,298.0"/><polygon points="-105,298.0 -34,298.0 -66,324.8 -145,324.8"/><polygon points="37,298.0 108,298.0 92,324.8 13,324.8"/><polygon points="179,298.0 250,298.0 250,324.8 171,324.8"/><polygon points="321,298.0 392,298.0 408,324.8 329,324.8"/><polygon points="463,298.0 534,298.0 566,324.8 487,324.8"/><polygon points="605,298.0 676,298.0 724,324.8 645,324.8"/></g>
+<use href="#star" x="82" y="113"/><use href="#star" x="364" y="65"/><use href="#star" x="175" y="80"/>
+<g fill="#f8da98"><circle cx="117" cy="70" r="2"/><circle cx="411" cy="99" r="2"/><circle cx="330" cy="108" r="2"/></g>
+<g fill="#051e19" opacity=".75"><ellipse cx="250" cy="262" rx="106" ry="12"/><ellipse cx="126" cy="240" rx="58" ry="8"/><ellipse cx="373" cy="240" rx="58" ry="8"/></g>
+<use href="#pawn" transform="translate(126 239) scale(.92)"/>
+<g fill="url(#jade)" stroke="#a9c6a2" stroke-width="1.4">
+<path d="M335 137V103H352V116H365V103H381V116H394V103H411V137L398 151H348Z"/>
+<path d="M349 151H397Q393 197 410 216H336Q353 197 349 151"/>
+<rect x="343" y="147" width="60" height="9" rx="4"/><rect x="334" y="215" width="78" height="9" rx="4"/><rect x="329" y="224" width="88" height="15" rx="5"/></g>
+<g fill="url(#brass)" stroke="#f6d597" stroke-width="1.5">
+<path d="M188 222C192 181 242 169 241 133L208 151L194 165L168 154L165 139L197 94L201 81L219 74L215 48L240 65L259 49L257 68C319 87 343 159 308 222Z"/>
+<path d="M255 74Q331 109 302 214H278Q306 125 255 74" fill="#68441e" opacity=".66" stroke="none"/>
+<path d="M255 81Q299 138 265 209M241 132L258 117M170 145L197 155" stroke="#865b2b" stroke-width="3" fill="none"/>
+<path d="M204 101L222 94Q216 110 204 101M174 140L182 132L181 140Z" fill="#35281b" stroke="none"/>
+<rect x="183" y="218" width="134" height="10" rx="5"/>
+<path d="M189 228H311L324 246H176Z"/><rect x="170" y="246" width="160" height="16" rx="6"/>
+</g></svg></div>
     </div>
   </header>
 
@@ -552,7 +199,7 @@
             </svg>
             <span>Download Training App (.APK)</span>
           </a>
-          <p class="btn-subnote"><code>com.chessacademy.training</code></p>
+          <p class="btn-subnote"><code>Chess Academy Training</code></p>
         </div>
       </article>
 
@@ -587,7 +234,7 @@
             </svg>
             <span>Download Monitor App (.APK)</span>
           </a>
-          <p class="btn-subnote"><code>com.chessacademy.monitor</code></p>
+          <p class="btn-subnote"><code>Chess Academy Monitoring</code></p>
         </div>
       </article>
 
@@ -623,7 +270,7 @@
             </svg>
             <span>Download Correspondence App (.APK)</span>
           </a>
-          <p class="btn-subnote"><code>com.chessacademy.correspondence</code></p>
+          <p class="btn-subnote"><code>Corrspondence Chess</code></p>
         </div>
       </article>
 
@@ -646,21 +293,21 @@
           <tbody>
             <tr>
               <td><strong>Chess Academy Training</strong></td>
-              <td>Enrolled Students</td>
-              <td>Added by Admin / Coach</td>
-              <td>Video-synced PGN lessons, Tactics, Endgames, Openings, Drills &amp; Homework</td>
+              <td data-label="Who It’s For">Enrolled Students</td>
+              <td data-label="Account Access">Added by Admin / Coach</td>
+              <td data-label="Main Purpose">Video-synced PGN lessons, Tactics, Endgames, Openings, Drills &amp; Homework</td>
             </tr>
             <tr>
               <td><strong>Chess Academy Monitor</strong></td>
-              <td>Admins, Coaches &amp; Parents</td>
-              <td>Added by Admin / Coach</td>
-              <td>Progress dashboards, PDF reports, Mobile PGN Video Sync &amp; Coach Game Review</td>
+              <td data-label="Who It’s For">Admins, Coaches &amp; Parents</td>
+              <td data-label="Account Access">Added by Admin / Coach</td>
+              <td data-label="Main Purpose">Progress dashboards, PDF reports, Mobile PGN Video Sync &amp; Coach Game Review</td>
             </tr>
             <tr>
               <td><strong>Chess Correspondence</strong></td>
-              <td>All Chess Players (Public + Academy)</td>
-              <td>Free Self-Registration (or existing Academy login)</td>
-              <td>Slow online chess (1–14 days/move), Round-Robin tournaments &amp; deep calculation</td>
+              <td data-label="Who It’s For">All Chess Players (Public + Academy)</td>
+              <td data-label="Account Access">Free Self-Registration (or existing Academy login)</td>
+              <td data-label="Main Purpose">Slow online chess (1–14 days/move), Round-Robin tournaments &amp; deep calculation</td>
             </tr>
           </tbody>
         </table>
