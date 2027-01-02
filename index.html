@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Academy Android Suite — Training, Monitor &amp; Correspondence Chess</title>
+  <meta name="description" content="Official download portal for the 100% ad-free Chess Academy Android Suite: Video-Synced Chess Training, Coach &amp; Parent Monitor, and Free Online Slow, Live Blitz/Rapid/Classical &amp; Inter-Club Chess." />
+  <meta property="og:title" content="Chess Academy Android Suite — Official Downloads" />
+  <meta property="og:description" content="100% ad-free Android apps for structured video-synced chess training, coach analytics, and free online correspondence, Blitz, Rapid, Classical &amp; Inter-Club chess." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://arunrajphdml.github.io/chess-academy-releases/" />
+  <meta name="theme-color" content="#0D2B22" />
+  <style>
+    :root {
+      --bg-page: #f5f7f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef3f0;
+      --bg-dark: #0a1f18;
+      --bg-dark-2: #113227;
+      --emerald-900: #0d2b22;
+      --emerald-800: #144234;
+      --emerald-700: #1b5e20;
+      --emerald-600: #2e7d32;
+      --emerald-100: #e6f4ea;
+      --gold-500: #d99b1e;
+      --gold-400: #f5b938;
+      --gold-100: #fff8e1;
+      --blue-700: #1565c0;
+      --blue-100: #e3f2fd;
+      --amber-700: #e65100;
+      --amber-100: #fff3e0;
+      --purple-700: #4527a0;
+      --purple-100: #ede7f6;
+      --text-primary: #14211c;
+      --text-secondary: #4a5d55;
+      --text-muted: #6c7f77;
+      --border: #dce5e0;
+      --shadow-sm: 0 2px 8px rgba(13, 43, 34, 0.06);
+      --shadow-md: 0 10px 30px rgba(13, 43, 34, 0.10);
+      --shadow-lg: 0 18px 46px rgba(7, 21, 16, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --max-width: 1140px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 31, 24, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald-600), #123c2f);
+      border: 1px solid rgba(245, 185, 56, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--gold-400);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-400);
+    }
+
+    .nav-cta {
+      background: var(--gold-400);
+      color: #0d2019 !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800 !important;
+      font-size: 0.85rem !important;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: #ffca52;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(46, 125, 50, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(245, 185, 56, 0.16), transparent 40%),
+        linear-gradient(160deg, #091d16 0%, #103529 55%, #0a2019 100%);
+      color: #ffffff;
+      padding: 68px 0 76px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 185, 56, 0.14);
+      border: 1px solid rgba(245, 185, 56, 0.35);
+      color: #ffe08a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.14;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-400);
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--gold-400);
+      color: #0d2019;
+      box-shadow: 0 8px 20px rgba(245, 185, 56, 0.28);
+    }
+
+    .btn-gold:hover {
+      background: #ffca52;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-primary {
+      background: var(--emerald-700);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(27, 94, 32, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-600);
+    }
+
+    .btn-blue {
+      background: var(--blue-700);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(21, 101, 192, 0.22);
+    }
+
+    .btn-blue:hover {
+      background: #1976d2;
+    }
+
+    .btn-amber {
+      background: var(--amber-700);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(230, 81, 0, 0.22);
+    }
+
+    .btn-amber:hover {
+      background: #f57c00;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--emerald-800);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--emerald-600);
+      background: var(--emerald-100);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .stat-item {
+      min-width: 110px;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Quick Download Box in Hero */
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-panel-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-400);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .quick-app-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 10px;
+      transition: background 0.15s ease;
+    }
+
+    .quick-app-row:last-of-type {
+      margin-bottom: 14px;
+    }
+
+    .quick-app-row:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .quick-app-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .quick-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .qb-train { background: rgba(46, 125, 50, 0.35); color: #a5d6a7; }
+    .qb-mon   { background: rgba(21, 101, 192, 0.35); color: #90caf9; }
+    .qb-corr  { background: rgba(230, 81, 0, 0.38); color: #ffcc80; }
+
+    .quick-app-name {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .quick-app-meta {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .quick-dl {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      background: #ffffff;
+      color: var(--emerald-900);
+      transition: background 0.15s ease;
+    }
+
+    .quick-dl:hover {
+      background: var(--gold-400);
+    }
+
+    .hero-panel-note {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.72);
+      text-align: center;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-alt {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 42px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--emerald-700);
+      background: var(--emerald-100);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* Download Cards Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .app-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .app-card.featured {
+      border: 2px solid var(--amber-700);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .ribbon-green { background: var(--emerald-100); color: var(--emerald-700); }
+    .ribbon-blue  { background: var(--blue-100); color: var(--blue-700); }
+    .ribbon-amber { background: var(--amber-100); color: var(--amber-700); }
+
+    .app-icon-lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      margin-bottom: 16px;
+    }
+
+    .ai-green { background: var(--emerald-100); color: var(--emerald-700); }
+    .ai-blue  { background: var(--blue-100); color: var(--blue-700); }
+    .ai-amber { background: var(--amber-100); color: var(--amber-700); }
+
+    .app-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .app-ver {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .app-ver code {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+    }
+
+    .app-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .app-bullets {
+      list-style: none;
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    .app-bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.87rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .app-bullets li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--emerald-600);
+      font-weight: 900;
+    }
+
+    .pkg-line {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .pkg-line code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text-secondary);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Interactive App Deep-Dive Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--emerald-600);
+      color: var(--emerald-800);
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-900);
+      color: #ffffff;
+      border-color: var(--emerald-900);
+      box-shadow: 0 6px 18px rgba(13, 43, 34, 0.22);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .feature-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .feature-box h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--emerald-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-box p {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    .chip-gold {
+      background: var(--gold-100);
+      border-color: #f3d27a;
+      color: #7c5200;
+    }
+
+    /* Ecosystem / Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.89rem;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--emerald-900);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafcfb;
+    }
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--emerald-900);
+      color: var(--gold-400);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .step-card h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .callout {
+      background: var(--gold-100);
+      border: 1px solid #f0d078;
+      border-left: 5px solid var(--gold-500);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: #4f3500;
+    }
+
+    .callout strong {
+      color: #2f1f00;
+    }
+
+    /* Mentoring & Support Band */
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+    }
+
+    .support-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .support-card.dark {
+      background: linear-gradient(155deg, #0d2b22, #174939);
+      color: #ffffff;
+      border: none;
+    }
+
+    .support-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .support-card p {
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    .support-card.dark p {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .price-tag {
+      display: inline-block;
+      background: rgba(245, 185, 56, 0.18);
+      border: 1px solid rgba(245, 185, 56, 0.4);
+      color: var(--gold-400);
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 6px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.faq-item summary {
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--emerald-700);
+      font-weight: 800;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 40px 0 32px;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-400);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .apps-grid,
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: #0a1f18;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px 20px;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        text-align: center;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 44px 0 54px;
+      }
+
+      section {
+        padding: 50px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">♞</span>
+        <span>Chess Academy Suite</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#downloads">Downloads</a>
+        <a href="#features">App Features</a>
+        <a href="#ecosystem">Compare Apps</a>
+        <a href="#install">How to Install</a>
+        <a href="#support">Mentoring &amp; Support</a>
+        <a href="https://github.com/arunrajphdml/chess-academy-releases/releases" target="_blank" rel="noopener" class="nav-cta">All Releases ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">✓ 100% Ad-Free Android Suite • Android 7.0+ • Side-by-Side Install</div>
+          <h1>Train Smarter, Coach Better, and Play <span>Serious Chess</span> Anywhere</h1>
+          <p class="hero-lead">
+            Official portal for the <strong>Chess Academy Android Suite</strong> — three purpose-built apps connecting
+            video-synced PGN training, coach &amp; parent monitoring, and free online Slow, Live Blitz, Rapid, Classical &amp; Inter-Club chess.
+          </p>
+          <div class="hero-actions">
+            <a href="#downloads" class="btn btn-gold">Download Latest APKs ↓</a>
+            <a href="#features" class="btn btn-ghost">Explore All 3 Apps</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num">3 Apps</span>
+              <span class="stat-lbl">Connected Suite</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">0 Ads</span>
+              <span class="stat-lbl">Distraction-Free</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">FIDE Verified</span>
+              <span class="stat-lbl">Full Rules Engine</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">16 Presets</span>
+              <span class="stat-lbl">Thematic Openings</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Download Panel -->
+        <aside class="hero-panel" aria-label="Quick APK Downloads">
+          <div class="hero-panel-title">Direct Latest APK Downloads</div>
+
+          <div class="quick-app-row">
+            <div class="quick-app-info">
+              <span class="quick-badge qb-train" aria-hidden="true">♔</span>
+              <div>
+                <span class="quick-app-name">Chess Academy Training</span>
+                <span class="quick-app-meta">v3.1.3 (Build 23) • Enrolled Students</span>
+              </div>
+            </div>
+            <a class="quick-dl" href="https://github.com/arunrajphdml/chess-academy-releases/releases/latest/download/chess-academy-training.apk">Download</a>
+          </div>
+
+          <div class="quick-app-row">
+            <div class="quick-app-info">
+              <span class="quick-badge qb-mon" aria-hidden="true">♖</span>
+              <div>
+                <span class="quick-app-name">Chess Academy Monitor</span>
+                <span class="quick-app-meta">v3.1.3 (Build 23) • Admins, Coaches &amp; Parents</span>
+              </div>
+            </div>
+            <a class="quick-dl" href="https://github.com/arunrajphdml/chess-academy-releases/releases/latest/download/chess-academy-monitor.apk">Download</a>
+          </div>
+
+          <div class="quick-app-row">
+            <div class="quick-app-info">
+              <span class="quick-badge qb-corr" aria-hidden="true">♞</span>
+              <div>
+                <span class="quick-app-name">Chess Correspondence</span>
+                <span class="quick-app-meta">v1.6.4 (Build 15) • Free Public Sign-Up</span>
+              </div>
+            </div>
+            <a class="quick-dl" href="https://github.com/arunrajphdml/chess-academy-releases/releases/latest/download/chess-correspondence.apk">Download</a>
+          </div>
+
+          <p class="hero-panel-note">
+            Updating? Install the newer APK directly over your existing app — never uninstall first so your progress stays intact.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Download Cards Section -->
+    <section id="downloads">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Official APK Releases</span>
+          <h2>Choose Your Chess Academy App</h2>
+          <p>All three apps run smoothly on Android 7.0+ and can be installed side-by-side on the same device using separate package IDs.</p>
+        </div>
+
+        <div class="apps-grid">
+          <!-- Card 1: Training -->
+          <article class="app-card">
+            <span class="ribbon ribbon-green">Academy Students</span>
+            <div class="app-icon-lg ai-green" aria-hidden="true">♔</div>
+            <h3>Chess Academy Training</h3>
+            <div class="app-ver">
+              <code>v3.1.3</code>
+              <code>Build 23</code>
+              <code>Android 7.0+</code>
+            </div>
+            <p class="app-desc">
+              Structured, video-synced PGN coaching and tactical retention drills built for serious academy students.
+            </p>
+            <ul class="app-bullets">
+              <li>Video-Synced PGN Lessons (Move Sync + Sidelines + Ask-Answer-Reveal)</li>
+              <li>Exact auto-resume of puzzle, variation, ply &amp; YouTube timestamp</li>
+              <li>1→3→7→14→30 day Spaced Repetition (SRS) &amp; Board Vision drills</li>
+              <li>3-Strikes Puzzle Survival, Timed Calculation Tests &amp; What-If Sandbox</li>
+              <li>Email/Password &amp; Google Sign-In for Academy accounts</li>
+            </ul>
+            <p class="pkg-line">Package: <code>com.chessacademy.training</code></p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/arunrajphdml/chess-academy-releases/releases/latest/download/chess-academy-training.apk">Download Training APK</a>
+              <a class="btn btn-outline" href="#features" onclick="selectAppTab('training')">View Full Training Details</a>
+            </div>
+          </article>
+
+          <!-- Card 2: Monitor -->
+          <article class="app-card">
+            <span class="ribbon ribbon-blue">Coaches, Admins &amp; Parents</span>
+            <div class="app-icon-lg ai-blue" aria-hidden="true">♖</div>
+            <h3>Chess Academy Monitor</h3>
+            <div class="app-ver">
+              <code>v3.1.3</code>
+              <code>Build 23</code>
+              <code>Android 7.0+</code>
+            </div>
+            <p class="app-desc">
+              Complete academy command center for creating video-synced lessons, annotating student games, and tracking progress.
+            </p>
+            <ul class="app-bullets">
+              <li>Mobile Video Sync Studio to timestamp PGNs &amp; quizzes on phone</li>
+              <li>Live Student Dashboards, Red/Green puzzle maps &amp; trend charts</li>
+              <li>Shareable white-label Parent PDF progress reports</li>
+              <li>Two-Way Game Review Chat with move-pinned messages &amp; arrows</li>
+              <li>Publish Timed Tests, Weekly Homework, Fee Tracking &amp; Updates</li>
+            </ul>
+            <p class="pkg-line">Package: <code>com.chessacademy.monitor</code></p>
+            <div class="card-actions">
+              <a class="btn btn-blue" href="https://github.com/arunrajphdml/chess-academy-releases/releases/latest/download/chess-academy-monitor.apk">Download Monitor APK</a>
+              <a class="btn btn-outline" href="#features" onclick="selectAppTab('monitor')">View Full Monitor Details</a>
+            </div>
+          </article>
+
+          <!-- Card 3: Correspondence -->
+          <article class="app-card featured">
+            <span class="ribbon ribbon-amber">Free Open Registration</span>
+            <div class="app-icon-lg ai-amber" aria-hidden="true">♞</div>
+            <h3>Chess Correspondence</h3>
+            <div class="app-ver">
+              <code>v1.6.4</code>
+              <code>Build 15</code>
+              <code>Slow + Live Arena</code>
+            </div>
+            <p class="app-desc">
+              100% free, ad-free playing arena for Slow Day Chess (1–14d), Live Blitz, Rapid, Classical &amp; Inter-Club Championships.
+            </p>
+            <ul class="app-bullets">
+              <li>Free public sign-up (1200 Elo) + direct Academy member login</li>
+              <li>Live Blitz, Rapid &amp; Classical (up to 90+30) + Slow 1–14d/move</li>
+              <li>Inter-Club, Swiss (up to 30 players) &amp; Double Round-Robin Cups</li>
+              <li>Visual Chessboard Editor + 16 Thematic Opening Presets</li>
+              <li>Full-Game PNG Result Cards, FIDE rules &amp; 1-tap Coach Review bridge</li>
+            </ul>
+            <p class="pkg-line">Package: <code>com.chessacademy.correspondence</code></p>
+            <div class="card-actions">
+              <a class="btn btn-amber" href="https://github.com/arunrajphdml/chess-academy-releases/releases/latest/download/chess-correspondence.apk">Download Correspondence APK</a>
+              <a class="btn btn-outline" href="#features" onclick="selectAppTab('correspondence')">View Full Arena Details</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Feature Deep-Dive Tabs -->
+    <section id="features" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Complete Feature Breakdown</span>
+          <h2>Everything Inside Each App</h2>
+          <p>Switch between the three apps below to inspect every training workflow, coaching tool, and live/slow playing feature.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="App feature details">
+          <button class="tab-btn active" role="tab" aria-selected="true" id="tab-correspondence" onclick="selectAppTab('correspondence')">♞ Chess Correspondence (v1.6.4)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" id="tab-training" onclick="selectAppTab('training')">♔ Academy Training (v3.1.3)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" id="tab-monitor" onclick="selectAppTab('monitor')">♖ Academy Monitor (v3.1.3)</button>
+        </div>
+
+        <!-- TAB 1: CORRESPONDENCE -->
+        <div class="tab-panel active" id="panel-correspondence" role="tabpanel" aria-labelledby="tab-correspondence">
+          <div class="feature-grid">
+            <div class="feature-box">
+              <h4>⚡ Live Blitz, Rapid &amp; Classical Arena</h4>
+              <p>
+                Powered by low-latency Firebase Realtime Database WebSockets with server-synced digital clocks
+                (<code>H:MM:SS</code> and tenths under 10s), keep-screen-awake support, separate <strong>Blitz</strong>,
+                <strong>Rapid</strong>, <strong>Classical</strong>, and <strong>Day</strong> Elo ratings, auto-reconnect presence
+                (<code>45s</code> Blitz/Rapid, <code>120s</code> Classical disconnect grace), Move-1 no-show protection, and a global
+                <strong>Rejoin Live Game</strong> banner.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Blitz: 3+2, 5+0, 5+3</span>
+                <span class="chip">Rapid: 10+0, 10+5, 15+10</span>
+                <span class="chip">Classical: 30+0 to 90+30</span>
+              </div>
+            </div>
+
+            <div class="feature-box">
+              <h4>🕰️ Slow Correspondence Power Tools</h4>
+              <p>
+                Play thoughtful <code>1</code>–<code>14</code> days/move chess with optional <strong>Move Confirmation</strong>,
+                pre-programmed <strong>Conditional Replies (If-Moves)</strong>, 1-tap <strong>Next Turn Game</strong> &amp; Auto-Jump,
+                high-priority <code>&lt;24h</code> and <code>&lt;6h</code> Urgent Clock Alerts, 30-day <strong>Vacation / Exam Freeze</strong>,
+                manual <strong>Analysis Sandbox</strong> (no engine), calculation arrows, private on-device move-pinned study notes, and
+                offline <strong>ECO Opening Detection</strong> (99 lines).
+              </p>
+            </div>
+
+            <div class="feature-box">
+              <h4>🏆 Inter-Club, Swiss &amp; Round-Robin Tournaments</h4>
+              <p>
+                Host free <strong>Single Round-Robin</strong>, <strong>Double Round-Robin (White + Black)</strong>,
+                <strong>Swiss (up to 30 players)</strong>, and <strong>Inter-Club Championships</strong> (up to 40 players with
+                configurable max participants per club and automatic cross-club pairings). Features live <strong>Club Standings</strong>,
+                Sonneborn-Berger tiebreaks, 1-tap <strong>Official Results Announcements</strong>, and permanent public Results &amp; Games
+                Archives (Admin-only deletion).
+              </p>
+            </div>
+
+            <div class="feature-box">
+              <h4>♟️ Visual Board Editor &amp; 16 Thematic Presets</h4>
+              <p>
+                Set up custom openings or endgames for 1v1 seeks and tournaments using <strong>Place Pieces</strong> or
+                <strong>Play Moves</strong> (with full Q/R/B/N promotion picker and strict FIDE FEN validation). Includes 16 ready-to-play thematic positions:
+              </p>
+              <div class="chip-row">
+                <span class="chip chip-gold">Catalan</span>
+                <span class="chip chip-gold">Ruy Lopez</span>
+                <span class="chip chip-gold">French Defence</span>
+                <span class="chip chip-gold">Nimzo-Indian</span>
+                <span class="chip chip-gold">Semi-Slav</span>
+                <span class="chip chip-gold">Stonewall Dutch</span>
+                <span class="chip chip-gold">Sicilian Najdorf / Sveshnikov / Dragon / Kan</span>
+                <span class="chip chip-gold">Sämisch KID &amp; Grünfeld</span>
+                <span class="chip chip-gold">QGD • Lucena • Philidor</span>
+              </div>
+            </div>
+
+            <div class="feature-box">
+              <h4>📜 Verified FIDE Rules &amp; Full-Game Share Cards</h4>
+              <p>
+                Complete FIDE rules verification including castling path/check rules, horizontally-pinned en passant, all underpromotions,
+                bishop-color insufficient material (Art. 5.2.2), timeout vs. insufficient mating material draws (Art. 6.9), and legal-EP
+                threefold repetition (Art. 9.2.2). Share dynamic-height <strong>PNG Result Cards</strong> showing the final board,
+                ratings, and the <strong>entire game move list</strong>, or send any game straight to your Academy Coach in 1 tap.
+              </p>
+            </div>
+
+            <div class="feature-box">
+              <h4>🛡️ Privacy, All-Format Leaderboard &amp; Admin Controls</h4>
+              <p>
+                Combined All-Format Win/Draw/Loss leaderboard (Day + Blitz + Rapid + Classical) with per-format sorting and
+                <strong>My Club</strong> filter. Private player contacts (email &amp; mandatory mobile number) are locked strictly to
+                <strong>Admin &amp; Self</strong> with Admin-only Email, SMS &amp; WhatsApp Contact Cards. Players can delete their own
+                completed non-tournament games to save storage; Admins manage fair-play reports, Lichess PGN audits, Arbiter adjudication,
+                storage purges, and voluntary UPI / Razorpay server support.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: TRAINING -->
+        <div class="tab-panel" id="panel-training" role="tabpanel" aria-labelledby="tab-training">
+          <div class="feature-grid">
+            <div class="feature-box">
+              <h4>🎬 Interactive Video-Synced PGN Lessons</h4>
+              <p>
+                Watch curated coach lessons while the chessboard synchronizes automatically to every move and multi-variation sideline.
+                Switch seamlessly between <strong>Move Sync</strong> playback and interactive <strong>Ask-Answer-Reveal</strong> quiz checkpoints
+                that pause the video until you find the right continuation on the board.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Tactics</span>
+                <span class="chip">Endgames</span>
+                <span class="chip">Checkmate Training</span>
+                <span class="chip">Attacking the King</span>
+                <span class="chip">Positional &amp; Strategy</span>
+                <span class="chip">Openings &amp; Defenses</span>
+                <span class="chip">Game Analysis</span>
+              </div>
+            </div>
+
+            <div class="feature-box">
+              <h4>🔖 Exact Auto-Resume Across Sessions</h4>
+              <p>
+                Never lose your spot during busy school or college weeks. The app automatically bookmarks your exact active puzzle,
+                selected sideline variation, move ply, and YouTube video timestamp so you can resume right where you stopped.
+              </p>
+            </div>
+
+            <div class="feature-box">
+              <h4>🧠 Spaced Repetition (SRS) &amp; Calculation Drills</h4>
+              <p>
+                Build long-term pattern recognition with an automatic <strong>1 → 3 → 7 → 14 → 30 day Spaced Repetition</strong> review queue
+                for missed puzzles, <strong>30-Second Board Vision</strong> coordinate drills, <strong>3-Strikes Puzzle Survival</strong>,
+                coach-assigned <strong>Timed Calculation Tests</strong>, and a <strong>What-If Analysis Sandbox</strong> to test candidate lines.
+              </p>
+            </div>
+
+            <div class="feature-box">
+              <h4>🎓 Coach Game Review &amp; Academy Sync</h4>
+              <p>
+                Submit your tournament or correspondence games for structured review, inspect coach-drawn <code>[%cal]</code> arrows and
+                move annotations, and chat directly with your coach on pinned move numbers. Sign in via Email/Password or one-tap Google
+                Sign-In with an in-app <strong>Updates</strong> tab for new homework and APK releases.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: MONITOR -->
+        <div class="tab-panel" id="panel-monitor" role="tabpanel" aria-labelledby="tab-monitor">
+          <div class="feature-grid">
+            <div class="feature-box">
+              <h4>🎥 Mobile Video Sync Studio</h4>
+              <p>
+                Create interactive video-synced chess lessons right from your Android phone. Load any YouTube video and PGN,
+                tap to timestamp individual moves and Ask-Answer-Reveal quiz checkpoints, preview synchronization live, and export or
+                upload finished synced PGNs straight to your academy curriculum.
+              </p>
+            </div>
+
+            <div class="feature-box">
+              <h4>📊 Student Analytics &amp; White-Label Parent PDF Reports</h4>
+              <p>
+                Track every student's training consistency in real time with live progress dashboards, <strong>Red/Green puzzle mastery maps</strong>
+                showing solved vs. missed positions, accuracy and calculation trend charts, and 1-tap shareable white-label
+                <strong>Parent PDF Reports</strong> ready to send on WhatsApp.
+              </p>
+            </div>
+
+            <div class="feature-box">
+              <h4>💬 Two-Way Annotated Game Review Chat</h4>
+              <p>
+                Receive games submitted by students from either the Training app or Chess Correspondence. Annotate critical moments with
+                written notes and colored <code>[%cal]</code> board arrows, send move-pinned chat messages (e.g., <code>📌 14. Rxd7</code>),
+                and clean up completed review threads as Admin or assigned Coach.
+              </p>
+            </div>
+
+            <div class="feature-box">
+              <h4>🏫 Complete Academy Operations &amp; Broadcasts</h4>
+              <p>
+                Publish <strong>Timed Calculation Tests</strong> and <strong>Weekly Homework</strong> assignments to targeted batches,
+                manage student/parent/coach accounts, track monthly academy fees, and push instant app update alerts and academy
+                announcements directly to every student's device.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suite Comparison Table -->
+    <section id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Connected Ecosystem</span>
+          <h2>How the Three Apps Work Together</h2>
+          <p>Enrolled students can use the same credentials across Training and Correspondence, sending played games straight into Monitor for Coach review.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>App</th>
+                <th>Latest Version</th>
+                <th>Primary Users</th>
+                <th>Access / Sign-Up</th>
+                <th>Core Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>♔ Chess Academy Training</strong></td>
+                <td><code>v3.1.3</code> (Build 23)</td>
+                <td>Enrolled Academy Students</td>
+                <td>Admin / Coach provisioned account</td>
+                <td>Video-synced PGN lessons, SRS retention, Board Vision, Puzzle Survival, Timed Tests &amp; Coach reviews</td>
+              </tr>
+              <tr>
+                <td><strong>♖ Chess Academy Monitor</strong></td>
+                <td><code>v3.1.3</code> (Build 23)</td>
+                <td>Admins, Coaches &amp; Parents</td>
+                <td>Role-based Academy login</td>
+                <td>Mobile Video Sync Studio, student analytics, Parent PDF reports, annotated game chat, homework &amp; fees</td>
+              </tr>
+              <tr>
+                <td><strong>♞ Chess Correspondence</strong></td>
+                <td><code>v1.6.4</code> (Build 15)</td>
+                <td>Public Players, Clubs &amp; Academy Members</td>
+                <td><strong>Free Open Registration</strong> (Email / Google)</td>
+                <td>Ad-free Slow (1–14d), Live Blitz/Rapid/Classical, Inter-Club &amp; Swiss cups, Thematic editor &amp; Coach bridge</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section id="install" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Quick Android Setup</span>
+          <h2>How to Install or Update on Android</h2>
+          <p>Installing a newer APK over an existing version keeps all saved streaks, notes, and login sessions intact — <strong>do not uninstall the older version first</strong>.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h4>Download the APK</h4>
+            <p>Tap any <strong>Download APK</strong> button above in Chrome. If Android says <em>"File might be harmful"</em>, tap <strong>Download anyway</strong>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h4>Open the File</h4>
+            <p>Tap <strong>Open</strong> on the download notification, or open your phone's <strong>Downloads / My Files</strong> app and tap the <code>.apk</code> file.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h4>Allow Browser Install</h4>
+            <p><em>(First-time install only)</em> Tap <strong>Settings</strong> → turn ON <strong>Allow from this source</strong> for Chrome, then press Back.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h4>Install &amp; Sign In</h4>
+            <p>Tap <strong>Install</strong> (or <strong>Update</strong>), launch the app, and sign in with your Email/Password or Google account.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Google Play Protect Note:</strong> Because these apps are distributed directly from our official website rather than the Play Store, Android may display a one-time Play Protect prompt during installation. Tap <strong>More details → Install anyway</strong> to complete installation safely. Every release APK is signed with our official release keystore and is 100% ad-free.
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Common Questions</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Can I install all three apps on the same Android phone?</summary>
+            <p>Yes. Training (<code>com.chessacademy.training</code>), Monitor (<code>com.chessacademy.monitor</code>), and Correspondence (<code>com.chessacademy.correspondence</code>) have separate package IDs and install cleanly side-by-side.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is Chess Correspondence free for non-academy players?</summary>
+            <p>Yes! Anyone can download Chess Correspondence and register for free with Email/Password or Google to play unlimited Slow (1–14d), Live Blitz, Rapid, Classical, and Inter-Club tournaments with zero ads.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why does Chess Correspondence ask for a mobile number during sign-up?</summary>
+            <p>Mobile numbers help prevent duplicate accounts and allow Academy Admins to coordinate tournament pairings or results. Your mobile number and email are stored privately and are <strong>visible to Academy Admin only</strong> — other players only see your Name, Club, and chess ratings.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I enroll in structured Chess Academy Training &amp; Monitor?</summary>
+            <p>Contact Coach M. Arunraj on WhatsApp or Email below to join the structured ₹500/month training &amp; mentoring program and receive your Chess Academy Training account credentials.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentoring & Support Section -->
+    <section id="support" class="section-alt">
+      <div class="container">
+        <div class="support-grid">
+          <div class="support-card dark">
+            <span class="price-tag">₹500 / month • Optional Structured Coaching</span>
+            <h3>Upgrade Your Chess with Structured Academy Mentoring</h3>
+            <p>
+              While <strong>Chess Correspondence</strong> is 100% free to play for everyone, serious players can enroll in our
+              guided mentoring program led by FIDE-rated coach <strong>M. Arunraj</strong> — unlocking full access to
+              <strong>Chess Academy Training</strong>, video-synced opening &amp; endgame modules, weekly homework, timed calculation
+              tests, and personalized 2-way game reviews inside <strong>Chess Academy Monitor</strong>.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn btn-gold" href="https://wa.me/918072522996?text=Hello%20Coach%2C%20I%20would%20like%20to%20know%20more%20about%20Chess%20Academy%20Training%20%26%20Mentoring." target="_blank" rel="noopener">Enquire on WhatsApp ↗</a>
+              <a class="btn btn-ghost" href="mailto:arunrajeie@gmail.com?subject=Chess%20Academy%20Training%20Enquiry">Email Academy</a>
+            </div>
+          </div>
+
+          <div class="support-card">
+            <h3>Installation Help &amp; Academy Support</h3>
+            <p style="color: var(--text-secondary);">
+              Need help installing an APK, resetting your password, setting up an Inter-Club tournament, or getting your student login? Reach out directly:
+            </p>
+            <div class="contact-list">
+              <div class="contact-row">
+                <div>
+                  <strong>WhatsApp Support</strong><br />
+                  <span style="color: var(--text-secondary);">+91 80725 22996</span>
+                </div>
+                <a class="btn btn-primary" style="padding:8px 14px; font-size:0.82rem;" href="https://wa.me/918072522996" target="_blank" rel="noopener">Message</a>
+              </div>
+              <div class="contact-row">
+                <div>
+                  <strong>Email Support</strong><br />
+                  <span style="color: var(--text-secondary);">arunrajeie@gmail.com</span>
+                </div>
+                <a class="btn btn-outline" style="padding:8px 14px; font-size:0.82rem;" href="mailto:arunrajeie@gmail.com">Send Email</a>
+              </div>
+              <div class="contact-row">
+                <div>
+                  <strong>GitHub Releases Archive</strong><br />
+                  <span style="color: var(--text-secondary);">Full version history &amp; release notes</span>
+                </div>
+                <a class="btn btn-outline" style="padding:8px 14px; font-size:0.82rem;" href="https://github.com/arunrajphdml/chess-academy-releases/releases" target="_blank" rel="noopener">Browse ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#ffffff;">Chess Academy Android Suite</strong> — 100% Ad-Free Chess Training, Monitoring &amp; Online Play.<br />
+        <span>Maintained by M. Arunraj • Official Portal: <code>arunrajphdml.github.io</code></span>
+      </div>
+      <div class="footer-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install Guide</a>
+        <a href="#support">Contact</a>
+        <a href="https://github.com/arunrajphdml/chess-academy-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener("click", function () {
+          const isOpen = navLinks.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+    })();
+
+    function selectAppTab(appKey) {
+      const keys = ["correspondence", "training", "monitor"];
+      keys.forEach(function (key) {
+        const btn = document.getElementById("tab-" + key);
+        const panel = document.getElementById("panel-" + key);
+        const isActive = key === appKey;
+        if (btn) {
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        }
+        if (panel) {
+          panel.classList.toggle("active", isActive);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
